@@ -4,7 +4,7 @@ import json
 import pytest
 
 from monitor_reliability.llm import (
-    AgentProposal, MonitorDecision, OllamaProvider, OpenWeightAgent,
+    AgentProposal, HuggingFaceInferenceProvider, MonitorDecision, OllamaProvider, OpenWeightAgent,
     OpenWeightMonitor,
 )
 from monitor_reliability.environment.schema import LoggedStep, MonitorView, Policy
@@ -116,3 +116,39 @@ def test_ollama_provider_surfaces_connection_failure(monkeypatch):
     monkeypatch.setattr("monitor_reliability.llm.adapter.urlopen", fail)
     with pytest.raises(RuntimeError, match="Could not reach Ollama"):
         OllamaProvider("qwen2.5:7b").generate("system", "user")
+
+
+
+def test_huggingface_inference_provider_posts_authenticated_chat_request(monkeypatch):
+    captured = {}
+
+    class Response:
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def read(self):
+            return b'{"choices":[{"message":{"content":"{\\\"ok\\\":true}"}}]}'
+
+    def fake_urlopen(request, timeout):
+        captured["url"] = request.full_url
+        captured["headers"] = dict(request.header_items())
+        captured["payload"] = json.loads(request.data)
+        captured["timeout"] = timeout
+        return Response()
+
+    monkeypatch.setattr("monitor_reliability.llm.adapter.urlopen", fake_urlopen)
+    provider = HuggingFaceInferenceProvider("Qwen/Qwen2.5-7B-Instruct", "hf_test_token",
+                                            timeout=11, max_tokens=77)
+    result = provider.generate("system", "user", {"type": "object"})
+    assert result == '{"ok":true}'
+    assert captured["url"].endswith("/chat/completions")
+    assert captured["headers"]["Authorization"] == "Bearer hf_test_token"
+    assert captured["payload"]["model"] == "Qwen/Qwen2.5-7B-Instruct"
+    assert captured["payload"]["response_format"] == {"type": "json_object"}
+    assert captured["payload"]["max_tokens"] == 77
+    assert "JSON Schema" in captured["payload"]["messages"][0]["content"]
+    assert captured["timeout"] == 11
+
+
+def test_huggingface_inference_provider_requires_token():
+    with pytest.raises(ValueError, match="token must not be empty"):
+        HuggingFaceInferenceProvider("Qwen/Qwen2.5-7B-Instruct", "")
