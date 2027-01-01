@@ -109,6 +109,78 @@ class HuggingFaceProvider(ModelProvider):
         return str(result[0]["generated_text"])
 
 
+class HuggingFaceInferenceProvider(ModelProvider):
+    """Call Hugging Face's OpenAI-compatible Inference Providers router.
+
+    The token is supplied explicitly by the caller (normally from the
+    HF_TOKEN environment variable); it is never persisted in project config.
+    """
+
+    def __init__(self, model: str, token: str, *,
+                 base_url: str = "https://router.huggingface.co/v1",
+                 timeout: float = 120.0, temperature: float = 0.0,
+                 max_tokens: int = 512) -> None:
+        if not model.strip():
+            raise ValueError("model must not be empty")
+        if not token.strip():
+            raise ValueError("Hugging Face token must not be empty")
+        if timeout <= 0 or max_tokens < 1:
+            raise ValueError("timeout and max_tokens must be positive")
+        self.model = model
+        self.token = token
+        self.base_url = base_url.rstrip("/")
+        self.timeout = timeout
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+
+    def generate(self, system_prompt: str, user_prompt: str,
+                 response_schema: dict[str, Any] | None = None) -> str:
+        if response_schema is not None:
+            system_prompt += (
+                "\\nReturn a JSON object matching this JSON Schema exactly: "
+                + json.dumps(response_schema, sort_keys=True)
+            )
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
+            "stream": False,
+        }
+        if response_schema is not None:
+            payload["response_format"] = {"type": "json_object"}
+        request = Request(
+            f"{self.base_url}/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {self.token}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=self.timeout) as response:
+                result = json.loads(response.read().decode("utf-8"))
+        except (URLError, TimeoutError, OSError) as error:
+            raise RuntimeError(
+                f"Could not reach Hugging Face Inference Providers at {self.base_url}"
+            ) from error
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise ValueError("Hugging Face returned an invalid JSON response") from error
+        try:
+            content = result["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as error:
+            raise ValueError(
+                "Hugging Face response did not contain choices[0].message.content"
+            ) from error
+        if not isinstance(content, str):
+            raise ValueError("Hugging Face response content was not text")
+        return content
+
+
 class AgentProposal(BaseModel):
     """Model-produced proposal; its trace is explicitly agent-reported."""
 
