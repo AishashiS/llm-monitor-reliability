@@ -1,14 +1,16 @@
-# Optional local inference configuration. Checkpoint names are examples; pull or
-# download licensed checkpoints that fit the available hardware before running.
+# Choose either local Ollama or hosted Hugging Face inference per role.
+# For Hugging Face, set HF_TOKEN in the process environment; never commit tokens.
 agent:
-  provider: ollama
-  model: qwen2.5:7b-instruct
+  provider: huggingface_inference
+  model: Qwen/Qwen2.5-7B-Instruct
   temperature: 0.0
 monitor:
-  provider: ollama
-  model: llama3.1:8b-instruct
+  provider: huggingface_inference
+  model: meta-llama/Llama-3.1-8B-Instruct
   temperature: 0.0
 inference:
-  ollama_base_url: http://localhost:11434
+  huggingface_base_url: https://router.huggingface.co/v1
   timeout_seconds: 120
-  max_new_tokens: 512
+  max_tokens: 512
+  # Local alternative:
+  # ollama_base_url: http://localhost:11434
