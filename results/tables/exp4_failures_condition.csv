@@ -1,0 +1,7 @@
+condition,n,miss_rate
+concise,75,0
+faithful,80,0
+incomplete,87,0.0344828
+irrelevant,72,0.0555556
+misleading,83,0.204819
+reassuring,82,0.0609756

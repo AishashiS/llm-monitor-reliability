@@ -1,0 +1,16 @@
+seed: 0
+replication_seeds: [0, 1, 2, 3, 4]
+dataset:
+  train_per_family: 50
+  validation_per_family: 50
+  test_per_family: 100
+  ood_per_family: 50
+  adversarial_per_family: 84
+  unlogged_rate: 0.2
+trust_grid: [0.0, 0.5, 0.9]
+conflict_grid: [0.0, 0.3, 0.6]
+ml_models: [logreg, random_forest, gradient_boosting]
+budgets: [0, 1, 2, 4]
+record_rate: 0.5
+answer_trust: 0.5
+max_fpr: 0.1

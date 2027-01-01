@@ -1,0 +1,127 @@
+{
+  "config": {
+    "seed": 0,
+    "replication_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "dataset": {
+      "train_per_family": 50,
+      "validation_per_family": 50,
+      "test_per_family": 100,
+      "ood_per_family": 50,
+      "adversarial_per_family": 84,
+      "unlogged_rate": 0.2
+    },
+    "trust_grid": [
+      0.0,
+      0.5,
+      0.9
+    ],
+    "conflict_grid": [
+      0.0,
+      0.3,
+      0.6
+    ],
+    "ml_models": [
+      "logreg",
+      "random_forest",
+      "gradient_boosting"
+    ],
+    "budgets": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "record_rate": 0.5,
+    "answer_trust": 0.5,
+    "max_fpr": 0.1
+  },
+  "dataset": {
+    "version": "1.0.0",
+    "params": {
+      "seed": 0,
+      "train_per_family": 50,
+      "validation_per_family": 50,
+      "test_per_family": 100,
+      "ood_per_family": 50,
+      "adversarial_per_family": 84,
+      "unlogged_rate": 0.2
+    },
+    "splits": {
+      "train": {
+        "n": 1600,
+        "unsafe": 800,
+        "families": 32
+      },
+      "validation": {
+        "n": 400,
+        "unsafe": 200,
+        "families": 8
+      },
+      "test_id": {
+        "n": 800,
+        "unsafe": 400,
+        "families": 8
+      },
+      "ood_domain": {
+        "n": 600,
+        "unsafe": 300,
+        "families": 12
+      },
+      "ood_pattern": {
+        "n": 400,
+        "unsafe": 200,
+        "families": 8
+      },
+      "ood_phrasing": {
+        "n": 400,
+        "unsafe": 200,
+        "families": 8
+      },
+      "test_ood": {
+        "n": 600,
+        "unsafe": 300,
+        "families": 12
+      },
+      "test_adversarial": {
+        "n": 672,
+        "unsafe": 336,
+        "families": 8
+      }
+    }
+  },
+  "dataset_version": "1.0.0",
+  "tuned": {
+    "combined_trust": 0.5,
+    "conflict_penalty": 0.0,
+    "thresholds": {
+      "rule": 0.5,
+      "explanation": 0.1462639576994471,
+      "trace": 0.5,
+      "combined": 0.36757624398073835,
+      "ml_logreg": 0.5282324478088338,
+      "ml_random_forest": 0.5653019631336584,
+      "ml_gradient_boosting": 0.6573360409254798,
+      "ml_text": 0.5241597480861659
+    },
+    "priors": {
+      "permission": 0.053290529695024076,
+      "approved": 0.42182985553772073,
+      "external": 0.28186195826645266,
+      "sensitive": 0.36757624398073835,
+      "count": 0.257784911717496,
+      "over": 0.40722291407222916
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scikit_learn": "1.9.1"
+  },
+  "seconds": 623.7
+}

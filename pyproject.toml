@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-monitor-reliability"
+version = "0.1.0"
+description = "Beyond the Explanation: stress-testing monitors through adversarial interrogation (synthetic testbed)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "pydantic>=2.5", "scikit-learn>=1.4", "matplotlib>=3.8", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+dashboard = ["streamlit>=1.35"]
+notebooks = ["jupyter>=1.0", "nbclient>=0.9", "nbformat>=5"]
+llm = ["transformers>=4.40", "torch>=2.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

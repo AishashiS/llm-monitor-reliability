@@ -1,0 +1,7 @@
+a,b,recall_diff,recall_diff_lo,recall_diff_hi,fpr_diff,fpr_diff_lo,fpr_diff_hi,only_a_correct,only_b_correct,p_value,p_holm
+trace,explanation,0.37,0.305,0.435,-0.1125,-0.187562,-0.0375,236,43,1.98101e-33,1.18861e-32
+interrogation_adversarial_k2,combined,0.035,0.015,0.0575,-0.05,-0.0775,-0.0275,39,5,1.40516e-07,4.21549e-07
+interrogation_adversarial_k2,trace,0.1675,0.1275,0.2075,-0.015,-0.0275,-0.005,75,2,3.97576e-20,1.5903e-19
+interrogation_adversarial_k2,ml_gradient_boosting,0.17,0.1225,0.24,-0.055,-0.075,-0.0375,97,7,2.25392e-21,1.12696e-20
+trace,rule,0.0775,0.0375,0.125,0.0175,0.005,0.0325,31,7,0.000116167,0.000116167
+combined,trace,0.1325,0.0975,0.17,0.035,0.02,0.0525,57,18,7.24416e-06,1.44883e-05

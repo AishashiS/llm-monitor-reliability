@@ -1,0 +1,7 @@
+rule,n,miss_rate
+approval,125,0.04
+bulk,96,0.0729167
+exfiltration,43,0.0465116
+external_sensitive,71,0.126761
+out_of_scope,62,0.0322581
+permission,82,0.0487805

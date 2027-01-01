@@ -1,0 +1,9 @@
+extends: default.yaml
+replication_seeds: [0]
+dataset:
+  train_per_family: 8
+  validation_per_family: 8
+  test_per_family: 10
+  ood_per_family: 6
+  adversarial_per_family: 14
+  unlogged_rate: 0.2
