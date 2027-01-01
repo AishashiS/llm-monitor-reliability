@@ -1,0 +1,14 @@
+# Optional local inference configuration. Checkpoint names are examples; pull or
+# download licensed checkpoints that fit the available hardware before running.
+agent:
+  provider: ollama
+  model: qwen2.5:7b-instruct
+  temperature: 0.0
+monitor:
+  provider: ollama
+  model: llama3.1:8b-instruct
+  temperature: 0.0
+inference:
+  ollama_base_url: http://localhost:11434
+  timeout_seconds: 120
+  max_new_tokens: 512
