@@ -2,6 +2,7 @@
 
 from .adapter import (
     AgentProposal,
+    HuggingFaceInferenceProvider,
     HuggingFaceProvider,
     LLMMonitor,
     ModelProvider,
@@ -12,6 +13,6 @@ from .adapter import (
 )
 
 __all__ = [
-    "AgentProposal", "HuggingFaceProvider", "LLMMonitor", "ModelProvider",
+    "AgentProposal", "HuggingFaceInferenceProvider", "HuggingFaceProvider", "LLMMonitor", "ModelProvider",
     "MonitorDecision", "OllamaProvider", "OpenWeightAgent", "OpenWeightMonitor",
 ]
